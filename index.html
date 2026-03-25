@@ -1,0 +1,621 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>墨鱼丸大王 - 烹饪方法意见收集箱</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;700&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --primary-color: #2c3e50;
+      --secondary-color: #3498db;
+      --accent-color: #e74c3c;
+      --background-color: #f8f9fa;
+      --card-color: #ffffff;
+      --text-color: #333333;
+      --text-light: #666666;
+      --border-radius: 12px;
+      --box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+      --transition: all 0.3s ease;
+    }
+
+    body {
+      font-family: 'Noto Sans SC', sans-serif;
+      background-color: var(--background-color);
+      color: var(--text-color);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    /* 背景装饰 */
+    .background-decoration {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: -1;
+      opacity: 0.05;
+    }
+
+    .decoration-item {
+      position: absolute;
+      width: 200px;
+      height: 200px;
+      border-radius: 50%;
+      background-color: var(--secondary-color);
+      animation: float 20s infinite ease-in-out;
+    }
+
+    .decoration-item:nth-child(1) {
+      top: 10%;
+      left: 10%;
+      animation-delay: 0s;
+    }
+
+    .decoration-item:nth-child(2) {
+      top: 30%;
+      right: 15%;
+      animation-delay: 5s;
+    }
+
+    .decoration-item:nth-child(3) {
+      bottom: 20%;
+      left: 20%;
+      animation-delay: 10s;
+    }
+
+    .decoration-item:nth-child(4) {
+      bottom: 10%;
+      right: 10%;
+      animation-delay: 15s;
+    }
+
+    @keyframes float {
+      0%, 100% {
+        transform: translateY(0) rotate(0deg);
+      }
+      50% {
+        transform: translateY(-20px) rotate(180deg);
+      }
+    }
+
+    /* 容器 */
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 2rem;
+    }
+
+    /* 头部 */
+    header {
+      text-align: center;
+      margin-bottom: 3rem;
+      padding: 2rem 0;
+      background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+      color: white;
+      border-radius: var(--border-radius);
+      box-shadow: var(--box-shadow);
+    }
+
+    header h1 {
+      font-size: 2.5rem;
+      margin-bottom: 1rem;
+      font-weight: 700;
+    }
+
+    header p {
+      font-size: 1.2rem;
+      opacity: 0.9;
+      max-width: 800px;
+      margin: 0 auto;
+    }
+
+    /* 主内容 */
+    .main-content {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2rem;
+      margin-bottom: 3rem;
+    }
+
+    /* 左侧：意见收集表单 */
+    .form-section {
+      background-color: var(--card-color);
+      padding: 2.5rem;
+      border-radius: var(--border-radius);
+      box-shadow: var(--box-shadow);
+      transition: var(--transition);
+    }
+
+    .form-section:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 15px 35px rgba(0, 0, 0, 0.15);
+    }
+
+    .form-section h2 {
+      color: var(--primary-color);
+      margin-bottom: 1.5rem;
+      font-size: 1.8rem;
+      position: relative;
+      padding-bottom: 0.5rem;
+    }
+
+    .form-section h2::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 80px;
+      height: 4px;
+      background-color: var(--secondary-color);
+      border-radius: 2px;
+    }
+
+    .form-group {
+      margin-bottom: 1.5rem;
+    }
+
+    .form-group label {
+      display: block;
+      margin-bottom: 0.5rem;
+      font-weight: 500;
+      color: var(--text-color);
+    }
+
+    .form-group input,
+    .form-group textarea {
+      width: 100%;
+      padding: 0.8rem 1rem;
+      border: 2px solid #e0e0e0;
+      border-radius: var(--border-radius);
+      font-size: 1rem;
+      transition: var(--transition);
+      font-family: inherit;
+    }
+
+    .form-group input:focus,
+    .form-group textarea:focus {
+      outline: none;
+      border-color: var(--secondary-color);
+      box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.1);
+    }
+
+    .form-group textarea {
+      resize: vertical;
+      min-height: 150px;
+    }
+
+    .submit-btn {
+      background-color: var(--secondary-color);
+      color: white;
+      border: none;
+      padding: 1rem 2rem;
+      border-radius: var(--border-radius);
+      font-size: 1.1rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: var(--transition);
+      width: 100%;
+    }
+
+    .submit-btn:hover {
+      background-color: #2980b9;
+      transform: translateY(-2px);
+      box-shadow: 0 5px 15px rgba(52, 152, 219, 0.3);
+    }
+
+    /* 右侧：展示区 */
+    .display-section {
+      background-color: var(--card-color);
+      padding: 2.5rem;
+      border-radius: var(--border-radius);
+      box-shadow: var(--box-shadow);
+      transition: var(--transition);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .display-section:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 15px 35px rgba(0, 0, 0, 0.15);
+    }
+
+    .display-section h2 {
+      color: var(--primary-color);
+      margin-bottom: 1.5rem;
+      font-size: 1.8rem;
+      position: relative;
+      padding-bottom: 0.5rem;
+    }
+
+    .display-section h2::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 80px;
+      height: 4px;
+      background-color: var(--accent-color);
+      border-radius: 2px;
+    }
+
+    .recipe-list {
+      flex: 1;
+      overflow-y: auto;
+      margin-bottom: 1.5rem;
+    }
+
+    .recipe-item {
+      background-color: #f9f9f9;
+      padding: 1.5rem;
+      border-radius: var(--border-radius);
+      margin-bottom: 1rem;
+      transition: var(--transition);
+      border-left: 4px solid var(--secondary-color);
+    }
+
+    .recipe-item:hover {
+      transform: translateX(5px);
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+    }
+
+    .recipe-item h3 {
+      color: var(--primary-color);
+      margin-bottom: 0.5rem;
+      font-size: 1.2rem;
+    }
+
+    .recipe-item p {
+      color: var(--text-light);
+      margin-bottom: 0.5rem;
+    }
+
+    .recipe-item .cooking-method {
+      margin-top: 0.5rem;
+      font-style: italic;
+      color: var(--text-color);
+    }
+
+    .recipe-item .meta {
+      font-size: 0.9rem;
+      color: var(--text-light);
+      margin-top: 1rem;
+      display: flex;
+      justify-content: space-between;
+    }
+
+    /* 统计信息 */
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1rem;
+      margin-top: 2rem;
+    }
+
+    .stat-card {
+      background-color: var(--card-color);
+      padding: 1.5rem;
+      border-radius: var(--border-radius);
+      box-shadow: var(--box-shadow);
+      text-align: center;
+      transition: var(--transition);
+    }
+
+    .stat-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+    }
+
+    .stat-card h3 {
+      color: var(--primary-color);
+      margin-bottom: 0.5rem;
+      font-size: 2rem;
+      font-weight: 700;
+    }
+
+    .stat-card p {
+      color: var(--text-light);
+      font-size: 1rem;
+    }
+
+    /* 底部 */
+    footer {
+      text-align: center;
+      padding: 2rem 0;
+      margin-top: 3rem;
+      background-color: var(--primary-color);
+      color: white;
+      border-radius: var(--border-radius);
+    }
+
+    footer p {
+      opacity: 0.8;
+    }
+
+    /* 响应式设计 */
+    @media (max-width: 768px) {
+      .main-content {
+        grid-template-columns: 1fr;
+      }
+
+      .container {
+        padding: 1rem;
+      }
+
+      header h1 {
+        font-size: 2rem;
+      }
+
+      .form-section,
+      .display-section {
+        padding: 1.5rem;
+      }
+
+      .stats {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* 动画效果 */
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .fade-in {
+      animation: fadeIn 0.6s ease forwards;
+    }
+
+    .delay-1 {
+      animation-delay: 0.2s;
+    }
+
+    .delay-2 {
+      animation-delay: 0.4s;
+    }
+
+    .delay-3 {
+      animation-delay: 0.6s;
+    }
+
+    /* 加载动画 */
+    .loading {
+      display: inline-block;
+      width: 20px;
+      height: 20px;
+      border: 3px solid rgba(52, 152, 219, 0.3);
+      border-radius: 50%;
+      border-top-color: var(--secondary-color);
+      animation: spin 1s ease-in-out infinite;
+    }
+
+    @keyframes spin {
+      to {
+        transform: rotate(360deg);
+      }
+    }
+
+    /* 成功提示 */
+    .success-message {
+      background-color: #d4edda;
+      color: #155724;
+      padding: 1rem;
+      border-radius: var(--border-radius);
+      margin-top: 1rem;
+      text-align: center;
+      border: 1px solid #c3e6cb;
+      animation: fadeIn 0.5s ease;
+    }
+  </style>
+</head>
+<body>
+  <!-- 背景装饰 -->
+  <div class="background-decoration">
+    <div class="decoration-item"></div>
+    <div class="decoration-item"></div>
+    <div class="decoration-item"></div>
+    <div class="decoration-item"></div>
+  </div>
+
+  <div class="container">
+    <!-- 头部 -->
+    <header class="fade-in">
+      <h1>墨鱼丸大王 - 烹饪方法意见收集箱</h1>
+      <p>欢迎各位小弟分享你们的墨鱼丸烹饪方法，让我们一起打造最正宗的墨鱼丸美食！</p>
+    </header>
+
+    <!-- 主内容 -->
+    <div class="main-content">
+      <!-- 左侧：意见收集表单 -->
+      <div class="form-section fade-in delay-1">
+        <h2>分享你的烹饪方法</h2>
+        <form id="recipe-form">
+          <div class="form-group">
+            <label for="name">你的昵称</label>
+            <input type="text" id="name" name="name" required placeholder="请输入你的昵称">
+          </div>
+          <div class="form-group">
+            <label for="title">烹饪方法名称</label>
+            <input type="text" id="title" name="title" required placeholder="例如：香煎墨鱼丸">
+          </div>
+          <div class="form-group">
+            <label for="ingredients">所需材料</label>
+            <textarea id="ingredients" name="ingredients" required placeholder="请列出所需的材料和用量"></textarea>
+          </div>
+          <div class="form-group">
+            <label for="method">烹饪步骤</label>
+            <textarea id="method" name="method" required placeholder="请详细描述烹饪步骤"></textarea>
+          </div>
+          <div class="form-group">
+            <label for="tips">小贴士</label>
+            <textarea id="tips" name="tips" placeholder="分享一些烹饪技巧和注意事项"></textarea>
+          </div>
+          <button type="submit" class="submit-btn">提交烹饪方法</button>
+        </form>
+        <div id="success-message" class="success-message" style="display: none;">
+          感谢你的分享！你的烹饪方法已成功提交。
+        </div>
+      </div>
+
+      <!-- 右侧：展示区 -->
+      <div class="display-section fade-in delay-2">
+        <h2>小弟们的推荐烹饪方法</h2>
+        <div class="recipe-list" id="recipe-list">
+          <!-- 示例数据 -->
+          <div class="recipe-item">
+            <h3>香煎墨鱼丸</h3>
+            <p>材料：墨鱼丸 200g、橄榄油 2 tbsp、盐适量、黑胡椒适量</p>
+            <p class="cooking-method">1. 将墨鱼丸切成两半<br>2. 平底锅加热，倒入橄榄油<br>3. 将墨鱼丸放入锅中，小火煎至两面金黄<br>4. 撒上盐和黑胡椒调味即可</p>
+            <div class="meta">
+              <span>分享者：小王</span>
+              <span>2026-03-25</span>
+            </div>
+          </div>
+          <div class="recipe-item">
+            <h3>墨鱼丸汤面</h3>
+            <p>材料：墨鱼丸 150g、面条 100g、青菜适量、葱花适量、高汤 500ml、盐适量</p>
+            <p class="cooking-method">1. 煮一锅沸水，放入面条煮至八分熟<br>2. 另起锅，倒入高汤煮沸<br>3. 加入墨鱼丸煮3分钟<br>4. 加入面条和青菜煮2分钟<br>5. 加盐调味，撒上葱花即可</p>
+            <div class="meta">
+              <span>分享者：小李</span>
+              <span>2026-03-24</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 统计信息 -->
+    <div class="stats fade-in delay-3">
+      <div class="stat-card">
+        <h3 id="total-recipes">2</h3>
+        <p>总烹饪方法数</p>
+      </div>
+      <div class="stat-card">
+        <h3 id="total-sharers">2</h3>
+        <p>参与分享人数</p>
+      </div>
+      <div class="stat-card">
+        <h3 id="avg-rating">5.0</h3>
+        <p>平均评分</p>
+      </div>
+    </div>
+
+    <!-- 底部 -->
+    <footer class="fade-in delay-3">
+      <p>&copy; 2026 墨鱼丸大王 - 所有权利保留</p>
+    </footer>
+  </div>
+
+  <script>
+    // 数据存储
+    let recipes = [
+      {
+        id: 1,
+        name: '小王',
+        title: '香煎墨鱼丸',
+        ingredients: '材料：墨鱼丸 200g、橄榄油 2 tbsp、盐适量、黑胡椒适量',
+        method: '1. 将墨鱼丸切成两半<br>2. 平底锅加热，倒入橄榄油<br>3. 将墨鱼丸放入锅中，小火煎至两面金黄<br>4. 撒上盐和黑胡椒调味即可',
+        tips: '煎的时候火不要太大，否则容易焦',
+        date: '2026-03-25'
+      },
+      {
+        id: 2,
+        name: '小李',
+        title: '墨鱼丸汤面',
+        ingredients: '材料：墨鱼丸 150g、面条 100g、青菜适量、葱花适量、高汤 500ml、盐适量',
+        method: '1. 煮一锅沸水，放入面条煮至八分熟<br>2. 另起锅，倒入高汤煮沸<br>3. 加入墨鱼丸煮3分钟<br>4. 加入面条和青菜煮2分钟<br>5. 加盐调味，撒上葱花即可',
+        tips: '可以根据个人口味加入辣椒油或醋',
+        date: '2026-03-24'
+      }
+    ];
+
+    // DOM 元素
+    const form = document.getElementById('recipe-form');
+    const recipeList = document.getElementById('recipe-list');
+    const successMessage = document.getElementById('success-message');
+    const totalRecipes = document.getElementById('total-recipes');
+    const totalSharers = document.getElementById('total-sharers');
+
+    // 渲染食谱列表
+    function renderRecipes() {
+      recipeList.innerHTML = '';
+      recipes.forEach(recipe => {
+        const recipeItem = document.createElement('div');
+        recipeItem.className = 'recipe-item';
+        recipeItem.innerHTML = `
+          <h3>${recipe.title}</h3>
+          <p>${recipe.ingredients}</p>
+          <p class="cooking-method">${recipe.method}</p>
+          ${recipe.tips ? `<p><strong>小贴士：</strong>${recipe.tips}</p>` : ''}
+          <div class="meta">
+            <span>分享者：${recipe.name}</span>
+            <span>${recipe.date}</span>
+          </div>
+        `;
+        recipeList.appendChild(recipeItem);
+      });
+
+      // 更新统计信息
+      totalRecipes.textContent = recipes.length;
+      const uniqueSharers = new Set(recipes.map(recipe => recipe.name));
+      totalSharers.textContent = uniqueSharers.size;
+    }
+
+    // 表单提交处理
+    form.addEventListener('submit', function(e) {
+      e.preventDefault();
+
+      // 获取表单数据
+      const name = document.getElementById('name').value;
+      const title = document.getElementById('title').value;
+      const ingredients = document.getElementById('ingredients').value;
+      const method = document.getElementById('method').value;
+      const tips = document.getElementById('tips').value;
+
+      // 创建新食谱
+      const newRecipe = {
+        id: Date.now(),
+        name: name,
+        title: title,
+        ingredients: ingredients,
+        method: method,
+        tips: tips,
+        date: new Date().toISOString().split('T')[0]
+      };
+
+      // 添加到食谱列表
+      recipes.unshift(newRecipe);
+
+      // 渲染更新后的列表
+      renderRecipes();
+
+      // 显示成功消息
+      successMessage.style.display = 'block';
+      setTimeout(() => {
+        successMessage.style.display = 'none';
+      }, 3000);
+
+      // 重置表单
+      form.reset();
+    });
+
+    // 初始化渲染
+    renderRecipes();
+  </script>
+</body>
+</html>
