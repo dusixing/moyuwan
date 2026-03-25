@@ -522,27 +522,8 @@
   </div>
 
   <script>
-    // 数据存储
-    let recipes = [
-      {
-        id: 1,
-        name: '小王',
-        title: '香煎墨鱼丸',
-        ingredients: '材料：墨鱼丸 200g、橄榄油 2 tbsp、盐适量、黑胡椒适量',
-        method: '1. 将墨鱼丸切成两半<br>2. 平底锅加热，倒入橄榄油<br>3. 将墨鱼丸放入锅中，小火煎至两面金黄<br>4. 撒上盐和黑胡椒调味即可',
-        tips: '煎的时候火不要太大，否则容易焦',
-        date: '2026-03-25'
-      },
-      {
-        id: 2,
-        name: '小李',
-        title: '墨鱼丸汤面',
-        ingredients: '材料：墨鱼丸 150g、面条 100g、青菜适量、葱花适量、高汤 500ml、盐适量',
-        method: '1. 煮一锅沸水，放入面条煮至八分熟<br>2. 另起锅，倒入高汤煮沸<br>3. 加入墨鱼丸煮3分钟<br>4. 加入面条和青菜煮2分钟<br>5. 加盐调味，撒上葱花即可',
-        tips: '可以根据个人口味加入辣椒油或醋',
-        date: '2026-03-24'
-      }
-    ];
+    // 数据存储 - 使用localStorage模拟数据库
+    let recipes = [];
 
     // DOM 元素
     const form = document.getElementById('recipe-form');
@@ -550,6 +531,42 @@
     const successMessage = document.getElementById('success-message');
     const totalRecipes = document.getElementById('total-recipes');
     const totalSharers = document.getElementById('total-sharers');
+
+    // 从localStorage加载数据
+    function loadRecipes() {
+      const storedRecipes = localStorage.getItem('墨鱼丸烹饪方法');
+      if (storedRecipes) {
+        recipes = JSON.parse(storedRecipes);
+      } else {
+        // 初始模拟数据
+        recipes = [
+          {
+            id: '1',
+            name: '小王',
+            title: '香煎墨鱼丸',
+            ingredients: '材料：墨鱼丸 200g、橄榄油 2 tbsp、盐适量、黑胡椒适量',
+            method: '1. 将墨鱼丸切成两半<br>2. 平底锅加热，倒入橄榄油<br>3. 将墨鱼丸放入锅中，小火煎至两面金黄<br>4. 撒上盐和黑胡椒调味即可',
+            tips: '煎的时候火不要太大，否则容易焦',
+            date: '2026-03-25'
+          },
+          {
+            id: '2',
+            name: '小李',
+            title: '墨鱼丸汤面',
+            ingredients: '材料：墨鱼丸 150g、面条 100g、青菜适量、葱花适量、高汤 500ml、盐适量',
+            method: '1. 煮一锅沸水，放入面条煮至八分熟<br>2. 另起锅，倒入高汤煮沸<br>3. 加入墨鱼丸煮3分钟<br>4. 加入面条和青菜煮2分钟<br>5. 加盐调味，撒上葱花即可',
+            tips: '可以根据个人口味加入辣椒油或醋',
+            date: '2026-03-24'
+          }
+        ];
+        saveRecipes();
+      }
+    }
+
+    // 保存数据到localStorage
+    function saveRecipes() {
+      localStorage.setItem('墨鱼丸烹饪方法', JSON.stringify(recipes));
+    }
 
     // 渲染食谱列表
     function renderRecipes() {
@@ -576,6 +593,17 @@
       totalSharers.textContent = uniqueSharers.size;
     }
 
+    // 提交新的烹饪方法
+    function submitRecipe(recipeData) {
+      const newRecipe = {
+        id: Date.now().toString(),
+        ...recipeData
+      };
+      recipes.unshift(newRecipe);
+      saveRecipes();
+      renderRecipes();
+    }
+
     // 表单提交处理
     form.addEventListener('submit', function(e) {
       e.preventDefault();
@@ -587,9 +615,8 @@
       const method = document.getElementById('method').value;
       const tips = document.getElementById('tips').value;
 
-      // 创建新食谱
-      const newRecipe = {
-        id: Date.now(),
+      // 创建新食谱数据
+      const recipeData = {
         name: name,
         title: title,
         ingredients: ingredients,
@@ -598,11 +625,8 @@
         date: new Date().toISOString().split('T')[0]
       };
 
-      // 添加到食谱列表
-      recipes.unshift(newRecipe);
-
-      // 渲染更新后的列表
-      renderRecipes();
+      // 提交并保存
+      submitRecipe(recipeData);
 
       // 显示成功消息
       successMessage.style.display = 'block';
@@ -615,6 +639,7 @@
     });
 
     // 初始化渲染
+    loadRecipes();
     renderRecipes();
   </script>
 </body>
